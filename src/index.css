@@ -279,3 +279,31 @@ section { height: 100%; }
 }
 
 code { background: #ddd; }
+
+/*******************************************************************
+ * PRINT
+ * No page color, no Back/Next buttons, and no stretching to the height
+ * of the screen: the page is only as tall as the question and its
+ * answers need.
+ */
+@media print {
+  body {
+    margin:     0;
+    height:     auto;
+    background: none;
+  }
+  #root {
+    margin:     0;
+    height:     auto;
+    max-width:  none;
+    min-width:  0;
+  }
+  section, .mdbook-quiz, .response { height: auto; }
+  .question-footer { display: none; }
+
+  /* Card sort places its cards by absolute position, so they add nothing to the
+     height of their container: without a floor the container collapses and every
+     card disappears. Keep room for the drag area, and never clip a card that was
+     dropped near the bottom of it. */
+  .card-sort .container { min-height: 600px; overflow: visible; }
+}
